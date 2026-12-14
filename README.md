@@ -18,7 +18,7 @@ Repositório desenvolvido como entrega do **Desafio de Projeto** do **Módulo 4 
 
 - Compreender como diferentes modelos de autenticação (*Stateless*, *Stateful* e *Federada*) influenciam a exposição a testes automatizados de credenciais.
 - Diferenciar técnicas de auditoria de senhas: **Dicionário**, **Força Bruta Pura (Permutação)**, **Ataque Híbrido**, ***Password Spraying*** e ***Credential Stuffing***.
-- Configurar um laboratório seguro e isolado escolhendo entre **Oracle VirtualBox**, **Microsoft Hyper-V** ou **WSL 2** com **Kali Linux** e **Metasploitable 2 / DVWA**.
+- Configurar um laboratório seguro e isolado em **Windows, macOS ou Linux**, escolhendo entre **Oracle VirtualBox**, **hipervisor nativo** (**Hyper-V** / **KVM** / **UTM**) ou **ambiente leve** (**WSL 2** / **Docker**).
 - Analisar três cenários clássicos de exposição de credenciais (**FTP**, **Formulário Web DVWA** e **Enumeração SMB + Password Spraying**).
 - Reconhecer limitações de ferramentas clássicas diante de controles modernos e propor **medidas práticas de mitigação e defesa em profundidade**.
 
@@ -31,7 +31,7 @@ desafio_medusa_kali/
 ├── README.md                          # Visão geral do projeto, arquitetura, cenários e conclusões
 ├── .gitignore                         # Exclusão de arquivos temporários e logs locais
 ├── docs/
-│   ├── 01-ambiente-laboratorio.md     # Passo a passo de montagem isolada: VirtualBox, Hyper-V e WSL 2
+│   ├── 01-ambiente-laboratorio.md     # Passo a passo multiplataforma (Windows/macOS/Linux): VirtualBox, Hyper-V/KVM/UTM e WSL 2/Docker
 │   ├── 02-cenarios-e-metodologia.md   # Análise detalhada dos 3 cenários (FTP, DVWA Web e SMB)
 │   └── 03-mitigacoes-e-defesa.md      # Guia de Defesa em Profundidade, Hardening e IA Defensiva
 ├── wordlists/
@@ -47,24 +47,24 @@ desafio_medusa_kali/
 
 ## 🏗️ Arquitetura do Laboratório Controlado
 
-O ambiente de estudos pode ser montado em **três opções de virtualização/execução** no Windows, sempre mantendo o alvo vulnerável isolado da internet e protegido por pontos de restauração:
+O ambiente de estudos pode ser montado em **Windows, macOS ou Linux** por meio de **três abordagens de virtualização/execução**, sempre mantendo o alvo vulnerável isolado da internet e protegido por pontos de restauração:
 
-- **Opção 1 — Oracle VirtualBox:** duas VMs (**Kali Linux** + **Metasploitable 2**) em **Placa Exclusiva de Hospedeiro (*Host-Only Adapter*)** com DHCP interno e *Snapshots*.
-- **Opção 2 — Microsoft Hyper-V:** VMs nativas no Windows Pro/Enterprise em **Comutador Virtual Interno/Privado** com IP estático e *Checkpoints*.
-- **Opção 3 — WSL 2:** **Kali Linux** leve no WSL 2 combinado com o **Metasploitable 2** em VM isolada (modo híbrido) ou **DVWA** em container restrito a `127.0.0.1`.
+- **Opção 1 — Oracle VirtualBox (Windows, macOS e Linux):** duas VMs (**Kali Linux** + **Metasploitable 2**) em **Placa Exclusiva de Hospedeiro (*Host-Only Adapter*)** com DHCP interno e *Snapshots*.
+- **Opção 2 — Hipervisor Nativo (Hyper-V no Windows · KVM/QEMU no Linux · UTM no macOS):** virtualização nativa em rede privada/interna isolada com *Checkpoints* / *Snapshots*.
+- **Opção 3 — Ambiente Leve (WSL 2 no Windows · Docker/Nativo no Linux · Docker/Colima + Homebrew no macOS):** estação **Kali Linux** leve combinada com o **Metasploitable 2** em VM isolada (modo híbrido) ou **DVWA** em container restrito a `127.0.0.1` / rede Docker `--internal`.
 
 ```mermaid
 flowchart LR
-    subgraph Host["Computador Hospedeiro (VirtualBox · Hyper-V · WSL 2)"]
-        subgraph Net["Rede Privada e Isolada (Host-Only / Internal Switch / Loopback)"]
-            KALI["Estação de Auditoria\nKali Linux (VM ou WSL 2)"]
+    subgraph Host["Computador Hospedeiro (Windows · macOS · Linux)"]
+        subgraph Net["Rede Privada e Isolada (Host-Only / Internal Switch / KVM Isolated / Docker --internal)"]
+            KALI["Estação de Auditoria\nKali Linux (VM · WSL 2 · Container)"]
             META["Alvo Intencionalmente Vulnerável\nMetasploitable 2 / DVWA"]
             KALI <-->|"Comunicação privada\n(FTP 21 · HTTP 80 · SMB 139/445)"| META
         end
     end
 ```
 
-Para o **passo a passo completo de cada uma das 3 opções** (VirtualBox, Hyper-V e WSL 2), comparativo técnico e validação de conectividade, consulte [docs/01-ambiente-laboratorio.md](docs/01-ambiente-laboratorio.md).
+Para o **passo a passo completo das 3 opções em Windows, macOS e Linux** e a matriz comparativa, consulte [docs/01-ambiente-laboratorio.md](docs/01-ambiente-laboratorio.md).
 
 ---
 
