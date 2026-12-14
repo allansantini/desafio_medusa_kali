@@ -1,0 +1,24 @@
+# Exemplo defensivo de Fail2Ban (/etc/fail2ban/jail.local)
+# Bloqueia automaticamente origens com excesso de falhas de autenticação
+
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 24h
+
+[sshd]
+enabled = true
+port    = ssh
+logpath = %(sshd_log)s
+backend = %(sshd_backend)s
+
+[vsftpd]
+# Recomendação principal: desativar FTP e migrar para SFTP.
+# Caso um ambiente legado ainda exija monitoramento temporário:
+enabled  = true
+port     = ftp,ftp-data,ftps,ftps-data
+logpath  = /var/log/vsftpd.log
+maxretry = 3

@@ -6,11 +6,24 @@
 ![Hyper-V](https://img.shields.io/badge/Hyper--V-Internal_Switch-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![WSL 2](https://img.shields.io/badge/WSL_2-Kali_Linux-4E9A06?style=for-the-badge&logo=linux&logoColor=white)
 ![Foco](https://img.shields.io/badge/Foco-Auditoria_%C3%89tica_%26_Defesa-2E7D32?style=for-the-badge)
+![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=for-the-badge)
 
 Repositório desenvolvido como entrega do **Desafio de Projeto** do **Módulo 4 — Pentest e Análise de Vulnerabilidades** do **Bootcamp Santander — Cibersegurança do Zero à Prática** na [DIO](https://www.dio.me/).
 
 > [!WARNING]
-> **Aviso Ético e Legal:** Todo o conteúdo, arquitetura de laboratório e listas didáticas deste repositório destinam-se **exclusivamente a fins educacionais e de auditoria defensiva em ambiente 100% isolado** (máquinas virtuais locais em rede *Host-Only*). Nunca execute testes de segurança contra sistemas sem autorização formal e explícita.
+> **Aviso Ético e Legal:** Todo o conteúdo, arquitetura de laboratório, configurações defensivas e listas didáticas deste repositório destinam-se **exclusivamente a fins educacionais e de auditoria defensiva em ambiente 100% isolado** (máquinas virtuais ou containers locais em rede privada). Nunca execute testes de segurança contra sistemas sem autorização formal e explícita.
+
+---
+
+## 🧭 Sumário
+
+- [Objetivos de Aprendizagem](#-objetivos-de-aprendizagem)
+- [Estrutura do Repositório](#-estrutura-do-repositório)
+- [Arquitetura do Laboratório Controlado](#-arquitetura-do-laboratório-controlado)
+- [Fundamentos Estudados](#-fundamentos-estudados)
+- [Resumo dos Cenários Documentados](#-resumo-dos-cenários-documentados)
+- [Limitações Atuais e Defesa em Profundidade](#-limitações-atuais-e-defesa-em-profundidade)
+- [Referências Oficiais](#-referências-oficiais)
 
 ---
 
@@ -29,11 +42,18 @@ Repositório desenvolvido como entrega do **Desafio de Projeto** do **Módulo 4 
 ```text
 desafio_medusa_kali/
 ├── README.md                          # Visão geral do projeto, arquitetura, cenários e conclusões
+├── LICENSE                            # Licença MIT
 ├── .gitignore                         # Exclusão de arquivos temporários e logs locais
 ├── docs/
 │   ├── 01-ambiente-laboratorio.md     # Passo a passo multiplataforma (Windows/macOS/Linux): VirtualBox, Hyper-V/KVM/UTM e WSL 2/Docker
-│   ├── 02-cenarios-e-metodologia.md   # Análise detalhada dos 3 cenários (FTP, DVWA Web e SMB)
-│   └── 03-mitigacoes-e-defesa.md      # Guia de Defesa em Profundidade, Hardening e IA Defensiva
+│   ├── 02-cenarios-e-metodologia.md   # Metodologia dos 3 cenários, mapeamento MITRE ATT&CK/OWASP/CWE e tabela de evidências
+│   └── 03-mitigacoes-e-defesa.md      # Guia de Hardening, Detecção em Logs (Blue Team) e Defesa em Profundidade
+├── configs/
+│   ├── README.md                      # Índice dos modelos de configuração defensiva
+│   ├── sshd_hardening.conf            # Hardening de SSH/SFTP (substituindo FTP legado)
+│   ├── fail2ban_jail.local            # Bloqueio progressivo de tentativas abusivas (Fail2Ban)
+│   ├── nginx_login_ratelimit.conf     # Rate limiting (HTTP 429) e cabeçalhos de segurança para login web
+│   └── smb_hardening.conf             # Hardening de Samba/SMB (sem SMBv1 e sem enumeração anônima)
 ├── wordlists/
 │   ├── README.md                      # Notas éticas e critérios de criação das listas didáticas
 │   ├── lab_users.txt                  # Usuários didáticos de laboratório (Metasploitable 2 / DVWA)
@@ -120,7 +140,7 @@ Ao mesmo tempo, em ambientes modernos de produção, ferramentas clássicas como
 - **Tokens anti-CSRF**, desafios comportamentais e **MFA resistente a phishing**;
 - **Análise comportamental com IA/ML**, que avalia horário de acesso, geolocalização, dispositivo e padrão de uso para bloquear anomalias mesmo diante de credenciais válidas.
 
-O guia completo de contramedidas e *hardening* está disponível em [docs/03-mitigacoes-e-defesa.md](docs/03-mitigacoes-e-defesa.md).
+O guia completo de contramedidas, análise de logs (*Blue Team*) e *hardening* está disponível em [docs/03-mitigacoes-e-defesa.md](docs/03-mitigacoes-e-defesa.md), acompanhado de modelos práticos de configuração defensiva em [configs/](configs/README.md).
 
 ---
 
@@ -131,6 +151,8 @@ O guia completo de contramedidas e *hardening* está disponível em [docs/03-mit
 - [Nmap — Manual Oficial](https://nmap.org/book/)
 - [DVWA — Damn Vulnerable Web Application](http://www.dvwa.co.uk/)
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- [MITRE ATT&CK — Brute Force (T1110)](https://attack.mitre.org/techniques/T1110/)
+- [NIST SP 800-63B — Digital Identity Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
 - [DIO — Bootcamp Santander Cibersegurança do Zero à Prática](https://www.dio.me/)
 
 ---

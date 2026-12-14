@@ -1,3 +1,7 @@
+[← Voltar ao README](../README.md) · [02: Cenários e Metodologia →](02-cenarios-e-metodologia.md)
+
+---
+
 # 01 — Preparação do Ambiente de Laboratório Isolado (Windows, macOS e Linux)
 
 Este documento apresenta **três abordagens completas e passo a passo** para montar o laboratório isolado de estudos de cibersegurança em **qualquer sistema operacional (Windows, macOS e Linux)**:
@@ -336,3 +340,7 @@ No macOS (Intel ou Apple Silicon), o equivalente leve ao WSL 2 combina **Docker 
 - [ ] Ponto de restauração criado antes dos testes (*Snapshot*, *Checkpoint*, cópia `.utm` ou `wsl --export`).
 - [ ] Endereço IP do alvo confirmado (`ip a`) e conectividade privada validada com `ping -c 3 <IP_ALVO>`.
 - [ ] Pasta `images/` pronta para salvar capturas de tela e evidências do laboratório.
+
+---
+
+[← Voltar ao README](../README.md) · [02: Cenários e Metodologia →](02-cenarios-e-metodologia.md)
