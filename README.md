@@ -2,7 +2,9 @@
 
 ![DIO](https://img.shields.io/badge/DIO-Bootcamp_Santander_Ciberseguran%C3%A7a-red?style=for-the-badge)
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-Laborat%C3%B3rio_Controlado-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
-![VirtualBox](https://img.shields.io/badge/VirtualBox-Rede_Host--Only-183A61?style=for-the-badge&logo=virtualbox&logoColor=white)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-Host--Only-183A61?style=for-the-badge&logo=virtualbox&logoColor=white)
+![Hyper-V](https://img.shields.io/badge/Hyper--V-Internal_Switch-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![WSL 2](https://img.shields.io/badge/WSL_2-Kali_Linux-4E9A06?style=for-the-badge&logo=linux&logoColor=white)
 ![Foco](https://img.shields.io/badge/Foco-Auditoria_%C3%89tica_%26_Defesa-2E7D32?style=for-the-badge)
 
 Repositório desenvolvido como entrega do **Desafio de Projeto** do **Módulo 4 — Pentest e Análise de Vulnerabilidades** do **Bootcamp Santander — Cibersegurança do Zero à Prática** na [DIO](https://www.dio.me/).
@@ -16,7 +18,7 @@ Repositório desenvolvido como entrega do **Desafio de Projeto** do **Módulo 4 
 
 - Compreender como diferentes modelos de autenticação (*Stateless*, *Stateful* e *Federada*) influenciam a exposição a testes automatizados de credenciais.
 - Diferenciar técnicas de auditoria de senhas: **Dicionário**, **Força Bruta Pura (Permutação)**, **Ataque Híbrido**, ***Password Spraying*** e ***Credential Stuffing***.
-- Configurar um laboratório seguro e isolado no **Oracle VirtualBox** com **Kali Linux** e **Metasploitable 2 / DVWA**.
+- Configurar um laboratório seguro e isolado escolhendo entre **Oracle VirtualBox**, **Microsoft Hyper-V** ou **WSL 2** com **Kali Linux** e **Metasploitable 2 / DVWA**.
 - Analisar três cenários clássicos de exposição de credenciais (**FTP**, **Formulário Web DVWA** e **Enumeração SMB + Password Spraying**).
 - Reconhecer limitações de ferramentas clássicas diante de controles modernos e propor **medidas práticas de mitigação e defesa em profundidade**.
 
@@ -29,7 +31,7 @@ desafio_medusa_kali/
 ├── README.md                          # Visão geral do projeto, arquitetura, cenários e conclusões
 ├── .gitignore                         # Exclusão de arquivos temporários e logs locais
 ├── docs/
-│   ├── 01-ambiente-laboratorio.md     # Configuração isolada no VirtualBox (Host-Only + Snapshots)
+│   ├── 01-ambiente-laboratorio.md     # Passo a passo de montagem isolada: VirtualBox, Hyper-V e WSL 2
 │   ├── 02-cenarios-e-metodologia.md   # Análise detalhada dos 3 cenários (FTP, DVWA Web e SMB)
 │   └── 03-mitigacoes-e-defesa.md      # Guia de Defesa em Profundidade, Hardening e IA Defensiva
 ├── wordlists/
@@ -45,20 +47,24 @@ desafio_medusa_kali/
 
 ## 🏗️ Arquitetura do Laboratório Controlado
 
-O ambiente de estudos utiliza duas máquinas virtuais executadas no **Oracle VirtualBox**, isoladas da internet por meio de uma **Placa de Rede Exclusiva de Hospedeiro (*Host-Only Adapter*)** e protegidas por **Snapshots** iniciais para restauração rápida após cada exercício:
+O ambiente de estudos pode ser montado em **três opções de virtualização/execução** no Windows, sempre mantendo o alvo vulnerável isolado da internet e protegido por pontos de restauração:
+
+- **Opção 1 — Oracle VirtualBox:** duas VMs (**Kali Linux** + **Metasploitable 2**) em **Placa Exclusiva de Hospedeiro (*Host-Only Adapter*)** com DHCP interno e *Snapshots*.
+- **Opção 2 — Microsoft Hyper-V:** VMs nativas no Windows Pro/Enterprise em **Comutador Virtual Interno/Privado** com IP estático e *Checkpoints*.
+- **Opção 3 — WSL 2:** **Kali Linux** leve no WSL 2 combinado com o **Metasploitable 2** em VM isolada (modo híbrido) ou **DVWA** em container restrito a `127.0.0.1`.
 
 ```mermaid
 flowchart LR
-    subgraph Host["Computador Hospedeiro (Oracle VirtualBox)"]
-        subgraph Net["Rede Isolada (Host-Only Adapter — ex.: 192.168.56.0/24)"]
-            KALI["VM 1: Kali Linux\n(Ambiente de Auditoria)"]
-            META["VM 2: Metasploitable 2 + DVWA\n(Alvo Intencionalmente Vulnerável)"]
+    subgraph Host["Computador Hospedeiro (VirtualBox · Hyper-V · WSL 2)"]
+        subgraph Net["Rede Privada e Isolada (Host-Only / Internal Switch / Loopback)"]
+            KALI["Estação de Auditoria\nKali Linux (VM ou WSL 2)"]
+            META["Alvo Intencionalmente Vulnerável\nMetasploitable 2 / DVWA"]
             KALI <-->|"Comunicação privada\n(FTP 21 · HTTP 80 · SMB 139/445)"| META
         end
     end
 ```
 
-Para o passo a passo completo de preparação, verificação de conectividade e boas práticas de isolamento, consulte [docs/01-ambiente-laboratorio.md](docs/01-ambiente-laboratorio.md).
+Para o **passo a passo completo de cada uma das 3 opções** (VirtualBox, Hyper-V e WSL 2), comparativo técnico e validação de conectividade, consulte [docs/01-ambiente-laboratorio.md](docs/01-ambiente-laboratorio.md).
 
 ---
 
