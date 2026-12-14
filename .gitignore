@@ -1,0 +1,18 @@
+# Arquivos temporários de laboratório e logs locais
+*.log
+*.tmp
+*.bak
+enum4_output.txt
+nmap_output.*
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Imagens de disco ou snapshots de VM (nunca versionar)
+*.vdi
+*.vmdk
+*.ova
+*.iso
+*.sav
